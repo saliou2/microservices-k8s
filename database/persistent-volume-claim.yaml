@@ -1,0 +1,15 @@
+# persistent-volume-claim.yaml
+# Ce fichier définit une PersistentVolumeClaim qui demande une partie du stockage
+# provisionné par notre PersistentVolume.
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pv-claim
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce # Doit correspondre à l'accessMode du PersistentVolume
+  resources:
+    requests:
+      storage: 1Gi # Demande 1Gi de stockage. Doit être inférieur ou égal à la capacité du PV.

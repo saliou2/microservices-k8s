@@ -1,0 +1,10 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+databases==0.6.0
+SQLAlchemy==1.4.54
+asyncpg>=0.27.0; sys_platform != "win32"
+pg8000==1.30.5
+pydantic==2.12.5
+python-dotenv==1.0.0
+gunicorn==21.2.0
+uvloop==0.17.0; sys_platform != "win32"

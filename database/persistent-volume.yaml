@@ -1,0 +1,19 @@
+# persistent-volume.yaml
+# Ce fichier définit un PersistentVolume qui utilise un répertoire local de la machine hôte.
+# ATTENTION: Le type de volume `hostPath` est destiné UNIQUEMENT au développement et aux tests sur un cluster à un seul nœud (comme Minikube ou Docker Desktop).
+# En production, vous devriez utiliser un provisionneur de stockage cloud (ex: GCEPersistentDisk, AWSElasticBlockStore) ou un système de stockage réseau (ex: NFS, Ceph).
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: postgres-pv-volume
+  labels:
+    type: local
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 5Gi # Taille du volume
+  accessModes:
+    - ReadWriteOnce # Ce volume ne peut être monté qu'en lecture-écriture par un seul nœud à la fois.
+  hostPath:
+    path: "/mnt/data" # Chemin sur le nœud hôte. Assurez-vous que ce répertoire existe sur votre nœud.
